@@ -8,8 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy pillow opencv-python-headless
-      - run: |
-          test -d textures || python make_textures.py
-          python render.py
+      - run: unzip -o render-london.zip
+      - run: python render.py
       - uses: actions/upload-artifact@v4
-        with: {name: hasil-render, path: hasil/} 
+        with: {name: hasil-render, path: hasil/}
